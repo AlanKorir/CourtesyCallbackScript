@@ -1,0 +1,30 @@
+Quick Deployment Guide
+Copy all 4 files to your Windows Server 2022 (e.g., C:\temp\)
+Run setup.ps1 as Administrator:
+powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process -Force
+C:\temp\setup.ps1
+This script will:
+Verify Node.js is installed
+Create C:\uccxcallbackapi\
+Install npm dependencies
+Open firewall port 3000
+Create and start the UCCXCallbackAPI scheduled task
+Verify it's running:
+powershell
+Invoke-RestMethod -Uri "http://localhost:3000/health" -Method GET
+Invoke-RestMethod -Uri "http://localhost:3000/api/callbacks" -Method GET -Headers @{Authorization="Basic dWNjeDpDYWxsYmFjazIwMjYh"}
+What the README Covers
+Complete architecture diagram
+Step-by-step middleware setup
+UCCX IVR script variable definitions
+URL construction workaround for the Cisco quote-escaping bug
+Make REST Call step configuration
+UCCX campaign automatic import setup
+API endpoint reference
+Troubleshooting section
+Security hardening notes
+Remember to change the default password (Callback2026!) in server.js before production use, and regenerate the Base64 string for your UCCX script.
+High demand. Switched to K2.6 Instant for speed. Upgrade to use K2.6 Thinking.
+
+
